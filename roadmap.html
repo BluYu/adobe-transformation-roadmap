@@ -96,6 +96,8 @@
   tr:last-child td { border-bottom: 0; }
   td.id { font: 700 13px var(--display); white-space: nowrap; }
   .pair { font-weight: 600; }
+  .basis { display: inline-block; font: 700 11.5px var(--display); padding: 1px 8px; border-radius: 999px; margin-right: 4px; white-space: nowrap; }
+  .basis.src { background: #e3f4ea; color: #176e46; } .basis.team { background: #fff1db; color: #835000; }
   .pair .arrow { color: var(--muted); padding: 0 4px; }
   td a { white-space: nowrap; }
 
@@ -225,17 +227,17 @@
   <section class="block" id="dependencies">
     <div class="wrap">
       <h2>Dependencies</h2>
-      <p class="sub">Each row names both ends and the capability that passes between them. Removing either Crawl initiative would make Creative Cloud's launch impossible, and removing the direct store would block both the cloud-only switch and DDOM.</p>
+      <p class="sub">Each row names both ends, the capability that passes between them, and whether a source states the link or the team reasoned it from sourced facts at each end. Removing either Crawl initiative would make Creative Cloud's launch impossible, and removing the direct store would block both the cloud-only switch and DDOM.</p>
       <table class="dep-table">
         <thead><tr><th>#</th><th>From → To</th><th>Enables</th><th>Evidence</th></tr></thead>
         <tbody>
-          <tr><td class="id">L1</td><td class="pair">#1 Subscription pilot on Creative Suite 5.5 <span class="arrow">→</span> #3 Creative Cloud launch alongside CS6</td><td>Proof of subscription demand: 38% of subscribers were new to Adobe, and 76% would not have upgraded without a subscription.</td><td><a href="https://www.adobe.com/aboutadobe/invrelations/2011_analyst_mtg/pdfs/FA2011_David.pdf">2011 analyst deck</a></td></tr>
-          <tr><td class="id">L2</td><td class="pair">#2 $200M operating expense shift <span class="arrow">→</span> #3 Creative Cloud launch alongside CS6</td><td>Funding: about $200 million in operating expenses moved toward Creative Cloud and the cloud digital-marketing business.</td><td><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/reborn-in-the-cloud.">McKinsey interview</a></td></tr>
-          <tr><td class="id">L3</td><td class="pair">#1 Subscription pilot on Creative Suite 5.5 <span class="arrow">→</span> #6 Adobe.com direct-to-consumer store</td><td>Subscription billing with monthly license checks, the model a renewing direct store sells. Team reasoning; the sources do not state this link directly.</td><td><a href="https://www.pcworld.com/article/490332/photoshop_for_rent_at_35_per_month_and_up.html">PCWorld, Apr 2011</a></td></tr>
-          <tr><td class="id">L4</td><td class="pair">#3 Creative Cloud launch alongside CS6 <span class="arrow">→</span> #5 Creative Cloud only, end of Creative Suite</td><td>A proven subscriber base before dropping the boxed product: 326,000 paid Creative Cloud subscriptions by the end of fiscal 2012.</td><td><a href="https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/Q412Earnings.pdf">Q4 FY2012 results</a></td></tr>
-          <tr><td class="id">L5</td><td class="pair">#6 Adobe.com direct-to-consumer store <span class="arrow">→</span> #5 Creative Cloud only, end of Creative Suite</td><td>A direct channel to buyers, so boxed sales through resellers could end without losing the customer.</td><td><a href="https://techcrunch.com/?p=2005449">TechCrunch, 2020</a></td></tr>
-          <tr><td class="id">L6</td><td class="pair">#3 Creative Cloud launch alongside CS6 <span class="arrow">→</span> #7 Microservices and continuous delivery</td><td>A cloud-delivered product, which needs continuous updates instead of 18-month waterfall releases.</td><td><a href="https://techcrunch.com/?p=2005449">TechCrunch, 2020</a></td></tr>
-          <tr><td class="id">L7</td><td class="pair">#6 Adobe.com direct-to-consumer store <span class="arrow">→</span> #8 Data-driven operating model (DDOM)</td><td>First-party customer data across discovery, trial, purchase, usage and renewal, which DDOM turns into one source of truth.</td><td><a href="https://business.adobe.com/blog/perspectives/how-adobe-drives-its-own-transformation">Adobe, 2019</a></td></tr>
+          <tr><td class="id">L1</td><td class="pair">#1 Subscription pilot on Creative Suite 5.5 <span class="arrow">→</span> #3 Creative Cloud launch alongside CS6</td><td><span class="basis team">Team reasoning</span> Proof of subscription demand: 38% of subscribers were new to Adobe, and 76% would not have upgraded without a subscription.</td><td><a href="https://www.adobe.com/aboutadobe/invrelations/2011_analyst_mtg/pdfs/FA2011_David.pdf">2011 analyst deck</a></td></tr>
+          <tr><td class="id">L2</td><td class="pair">#2 $200M operating expense shift <span class="arrow">→</span> #3 Creative Cloud launch alongside CS6</td><td><span class="basis src">Stated in source</span> Funding: about $200 million in operating expenses moved toward Creative Cloud and the cloud digital-marketing business.</td><td><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/reborn-in-the-cloud.">McKinsey interview</a></td></tr>
+          <tr><td class="id">L3</td><td class="pair">#1 Subscription pilot on Creative Suite 5.5 <span class="arrow">→</span> #6 Adobe.com direct-to-consumer store</td><td><span class="basis team">Team reasoning</span> Subscription billing with monthly license checks, the model a renewing direct store sells.</td><td><a href="https://www.pcworld.com/article/490332/photoshop_for_rent_at_35_per_month_and_up.html">PCWorld, Apr 2011</a></td></tr>
+          <tr><td class="id">L4</td><td class="pair">#3 Creative Cloud launch alongside CS6 <span class="arrow">→</span> #5 Creative Cloud only, end of Creative Suite</td><td><span class="basis team">Team reasoning</span> A proven subscriber base before moving every new release to subscription: 326,000 paid Creative Cloud subscriptions by the end of fiscal 2012.</td><td><a href="https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/Q412Earnings.pdf">Q4 FY2012 results</a></td></tr>
+          <tr><td class="id">L5</td><td class="pair">#6 Adobe.com direct-to-consumer store <span class="arrow">→</span> #5 Creative Cloud only, end of Creative Suite</td><td><span class="basis team">Team reasoning</span> A direct channel to buyers, which Adobe lacked while resellers sold its boxes, so new releases could go subscription-only without losing contact with customers.</td><td><a href="https://techcrunch.com/?p=2005449">TechCrunch, 2020</a></td></tr>
+          <tr><td class="id">L6</td><td class="pair">#3 Creative Cloud launch alongside CS6 <span class="arrow">→</span> #7 Microservices and continuous delivery</td><td><span class="basis src">Stated in source</span> A cloud-delivered product, which needs continuous updates instead of 18-month waterfall releases.</td><td><a href="https://techcrunch.com/?p=2005449">TechCrunch, 2020</a></td></tr>
+          <tr><td class="id">L7</td><td class="pair">#6 Adobe.com direct-to-consumer store <span class="arrow">→</span> #8 Data-driven operating model (DDOM)</td><td><span class="basis team">Team reasoning</span> First-party customer data across discovery, trial, purchase, usage and renewal, which DDOM turns into one source of truth.</td><td><a href="https://business.adobe.com/blog/perspectives/how-adobe-drives-its-own-transformation">Adobe, 2019</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -301,15 +303,15 @@
           <div><h3>Run</h3><div class="q">Q2 2013 to 2019</div><div class="role">Scale: move every customer and team to the new model</div></div>
           <div>
             <div class="why-label">Why Run comes last</div>
-            <p class="why">Run takes away the fallbacks. In May 2013 Creative Cloud became the only way to get new releases, which Adobe could do only after its direct store and subscriber base were in place. From 2014, engineering moved from 18-month releases to microservices and continuous delivery. DDOM then gave each stage of the customer journey one source of truth and a named owner. Run starts before Walk fully ends because it is defined by reach, not date: each initiative applies to every customer or every team, so it needs Walk's proof first.</p>
+            <p class="why">Run takes away the fallbacks. In May 2013 Creative Cloud became the only way to get new versions; CS6 stayed on sale but stopped gaining features. Adobe could do that only after its direct store and subscriber base were in place. From 2014, engineering moved from 18-month releases to microservices and continuous delivery. DDOM then gave each stage of the customer journey one source of truth and a named owner. Run starts before Walk fully ends because it is defined by reach, not date: each initiative applies to every customer or every team, so it needs Walk's proof first.</p>
           </div>
         </div>
         <div class="items">
           <div class="item"><div class="num">#5</div><h4>Creative Cloud only, end of Creative Suite</h4>
             <dl><dt>Walk initiative it scales</dt><dd>#3, using #6 as the direct channel (L4, L5)</dd>
-            <dt>Full-scale scope</dt><dd>Every new release sold only by subscription; no Creative Suite 7, and boxed sales ended by May 1, 2013.</dd>
-            <dt>Organizational change</dt><dd>Ending the boxed reseller channel, and reporting the business to investors through subscriptions and recurring revenue.</dd></dl>
-            <div class="src"><a href="https://www.engadget.com/2013/05/06/adobe-to-go-subscription-only-with-creative-cloud-software/">Engadget</a> · <a href="https://thenextweb.com/news/after-nearly-10-years-adobe-abandons-its-creative-suite-entirely-to-focus-on-creative-cloud">The Next Web</a></div>
+            <dt>Full-scale scope</dt><dd>From June 2013, every new version (branded CC) sold only through Creative Cloud, with no Creative Suite 7. CS6 stayed on sale as a download and kept getting bug fixes, but no new features.</dd>
+            <dt>Organizational change</dt><dd>All product development focused on Creative Cloud, and the business reported to investors through subscriptions and recurring revenue.</dd></dl>
+            <div class="src"><a href="https://www.engadget.com/2013/05/06/adobe-to-go-subscription-only-with-creative-cloud-software/">Engadget</a> · <a href="https://www.tomshardware.com/news/adobe-creative-suite-cloud-subscription,22465.html">Tom's Hardware</a> · <a href="https://thenextweb.com/news/after-nearly-10-years-adobe-abandons-its-creative-suite-entirely-to-focus-on-creative-cloud">The Next Web</a></div>
           </div>
           <div class="item"><div class="num">#7</div><h4>Microservices and continuous delivery</h4>
             <dl><dt>Walk initiative it scales</dt><dd>#3, the cloud-delivered product (L6)</dd>
@@ -337,7 +339,8 @@
         <div class="gap"><b>DDOM start date.</b> Adobe described DDOM in 2019 but did not say when it began, so #8 has no start quarter.</div>
         <div class="gap"><b>Adobe.com store date.</b> The CIO interview says boxed sales ran through 2013 but gives no launch date for the commerce site, so #6 is placed at about 2013.</div>
         <div class="gap"><b>$200M shift date.</b> The McKinsey interview gives the amount but not the month. Late 2011 follows the order of events it describes.</div>
-        <div class="gap"><b>L3 is the team's inference.</b> No source says the store was built on the CS5.5 billing model; the link rests on both selling renewing subscriptions.</div>
+        <div class="gap"><b>Most links are our reasoning.</b> Sources confirm the facts at both ends of every link, but only L2 (funding for Creative Cloud) and L6 (cloud delivery forcing the move off 18-month waterfall releases) are stated as cause and effect in a source. L1, L3, L4, L5 and L7 are the team's reading of the sequence, and L3 has the least support: no source says the store was built on the CS5.5 billing model.</div>
+        <div class="gap"><b>"Creative Cloud only" did not end CS6.</b> From May 2013 new versions came only through Creative Cloud, but Adobe kept selling CS6 as a download and fixing its bugs. #5 marks the end of new Creative Suite releases, not of every perpetual license.</div>
         <div class="gap"><b>Two initiatives left out.</b> #9 Adobe Sensei (2016) and #10 Experience Cloud expansion (2018) are in the source log, but no source ties either to a Walk initiative, so they would sit on the roadmap without a dependency.</div>
         <div class="gap"><b>Store share of sales.</b> Adobe has not published the share of subscriptions sold directly, so #6's readiness measure has no public value.</div>
       </div>
@@ -355,6 +358,7 @@
         <li><a href="https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/Q412Earnings.pdf">Adobe Q4 FY2012 financial results</a></li>
         <li><a href="https://www.engadget.com/2013/05/06/adobe-to-go-subscription-only-with-creative-cloud-software/">Engadget: Adobe to go subscription-only with Creative Cloud software, May 6, 2013</a></li>
         <li><a href="https://thenextweb.com/news/after-nearly-10-years-adobe-abandons-its-creative-suite-entirely-to-focus-on-creative-cloud">The Next Web: After nearly 10 years, Adobe abandons its Creative Suite, May 6, 2013</a></li>
+        <li><a href="https://www.tomshardware.com/news/adobe-creative-suite-cloud-subscription,22465.html">Tom's Hardware: CS6 to stay on sale and supported as Adobe moves to Creative Cloud, May 2013</a></li>
         <li><a href="https://techcrunch.com/?p=2005449">TechCrunch: CIO Cynthia Stoddard explains Adobe's journey from boxes to the cloud, June 26, 2020</a></li>
         <li><a href="https://business.adobe.com/blog/perspectives/how-adobe-drives-its-own-transformation">Adobe: How Adobe Drives Its Own Transformation, March 27, 2019</a></li>
       </ol>
