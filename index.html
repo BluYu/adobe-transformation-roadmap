@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us · Adobe Transformation Roadmap</title>
+<meta name="description" content="A student case study of Adobe's move from boxed Creative Suite to Creative Cloud, written for designers who use the tools every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  index.html | About Us | Site Editor: Matthew Yu
+  Team site: index.html (About Us), roadmap.html, raci.html, dashboard.html
+  Independent student case study for ISM 6346, Module 6. Not affiliated with or endorsed by Adobe.
+-->
+<style>
+  :root {
+    --ink: #171735; --muted: #5c5c73; --paper: #ffffff; --bg: #f7f8fc; --surface: #eef0fa; --line: #dfe2ef;
+    --blue: #4c40d6;
+    --crawl: #0d66d0; --crawl-tint: #e5f2ff; --crawl-bar: #31a8ff;
+    --walk: #4c40d6; --walk-tint: #ecebff; --walk-bar: #9999ff;
+    --run: #a1168f; --run-tint: #fde9fb; --run-bar: #ff61f6;
+    --display: 'Rethink Sans', Arial, sans-serif; --body: 'Source Sans 3', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.015em; }
+  p { margin: 0; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  /* Shared site nav (same as roadmap.html) */
+  .site { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 60px; flex-wrap: wrap; }
+  .site-name { font: 700 15px var(--display); color: var(--ink); text-decoration: none; }
+  .site nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .site nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14.5px; padding: 8px 12px; border-radius: 8px; }
+  .site nav a:hover { background: var(--surface); color: var(--ink); }
+  .site nav a[aria-current="page"] { color: var(--ink); background: var(--surface); }
+
+  /* Hero: headline beside a drawn release timeline (boxed versions → continuous updates) */
+  .hero { padding-top: 48px; padding-bottom: 34px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .kicker { font-size: 13.5px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; font-weight: 800; text-wrap: balance; }
+  .lede { margin-top: 14px; font-size: 18.5px; color: var(--muted); max-width: 640px; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+  .timeline { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 18px; }
+  .timeline h2 { font-size: 14px; color: var(--muted); font-weight: 700; }
+  .timeline svg { display: block; width: 100%; height: auto; margin-top: 10px; }
+  .timeline svg text { font-family: var(--body); font-size: 12px; fill: var(--muted); }
+  .timeline svg .big { font: 700 13px var(--display); fill: var(--ink); }
+  .timeline .cap { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+
+  section.block { padding: 40px 0 0; }
+  .block h2.h { font-size: 26px; }
+  .block .sub { color: var(--muted); margin-top: 6px; max-width: 760px; }
+
+  .grid { display: grid; gap: 14px; margin-top: 18px; }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 20px; }
+  .tile h3 { font-size: 17px; line-height: 1.25; }
+  .tile p { margin-top: 6px; font-size: 15px; color: var(--muted); }
+  .tile .tag { font: 700 12px var(--display); color: var(--blue); margin-bottom: 6px; }
+
+  .audience { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; } .audience > p { font-size: 16.5px; }
+  .audience h3 { font-size: 20px; }
+  .audience ul { margin: 0; padding-left: 18px; }
+  .audience li + li { margin-top: 6px; }
+
+  .novelty { margin-top: 18px; background: var(--ink); color: #fff; border-radius: 16px; padding: 28px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; }
+  .novelty p { font-size: 17px; line-height: 1.6; color: #e9e9f5; }
+  .novelty ol { margin: 0; padding-left: 20px; color: #e9e9f5; font-size: 15px; }
+  .novelty li + li { margin-top: 8px; }
+  .novelty a { color: #b9b3ff; }
+  .novelty .label { font: 700 12.5px var(--display); color: #b9b3ff; margin-bottom: 8px; }
+
+  .page-card { text-decoration: none; color: inherit; display: block; position: relative; overflow: hidden; transition: box-shadow .2s, transform .2s; }
+  .page-card:hover { box-shadow: 0 10px 28px -14px rgba(23,23,53,.35); transform: translateY(-1px); }
+  .page-card .file { font: 600 12.5px var(--display); color: var(--muted); margin-top: 10px; }
+  .page-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; }
+  .page-card.a::before { background: var(--ink); } .page-card.b::before { background: var(--crawl-bar); }
+  .page-card.c::before { background: var(--walk-bar); } .page-card.d::before { background: var(--run-bar); }
+
+  .person .avatar { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 800 18px var(--display); color: #fff; margin-bottom: 12px; }
+  .person .role { font: 700 13px var(--display); color: var(--blue); margin-top: 2px; }
+  .person .owns { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+  .pending { font-style: italic; }
+
+  footer { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--line); background: var(--paper); font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 14px 30px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .hero, .audience, .novelty { grid-template-columns: 1fr; }
+    .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .g4, .g2 { grid-template-columns: 1fr; }
+    .hero { padding-top: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="site-name" href="index.html">Adobe Transformation Roadmap</a>
+    <nav aria-label="Team pages">
+      <a href="index.html" aria-current="page">About us</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="raci.html">RACI</a>
+      <a href="dashboard.html">QBR dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="kicker">About us · A case study for design teams</div>
+      <h1>Why your design tools changed, from the company that makes them.</h1>
+      <p class="lede">Between 2011 and 2019, Adobe stopped releasing new Creative Suite versions and rebuilt itself around Creative Cloud. We traced that shift from the business side so designers can see what drove the subscription, the constant updates, and the data behind them.</p>
+      <div class="cta">
+        <a class="btn primary" href="roadmap.html">See the roadmap</a>
+        <a class="btn ghost" href="dashboard.html">Open the QBR dashboard</a>
+      </div>
+    </div>
+
+    <figure class="timeline" aria-labelledby="tl-title" style="margin:0">
+      <h2 id="tl-title">How the release rhythm changed</h2>
+      <svg viewBox="0 0 520 190" role="img" aria-label="Before 2013, Creative Suite shipped as boxed versions about every 18 months. From May 2013, Creative Cloud became the only way to get new releases, and engineering later moved to continuous delivery.">
+        <line x1="20" y1="120" x2="500" y2="120" stroke="#dfe2ef" stroke-width="2"/>
+        <!-- Boxed era: big infrequent drops -->
+        <g fill="#31a8ff">
+          <rect x="40" y="66" width="34" height="54" rx="5"/>
+          <rect x="150" y="66" width="34" height="54" rx="5"/>
+        </g>
+        <text class="big" x="57" y="58" text-anchor="middle">CS5.5</text>
+        <text class="big" x="167" y="58" text-anchor="middle">CS6</text>
+        <text x="112" y="146" text-anchor="middle">Boxed releases, 18-month cycles</text>
+        <!-- Switch -->
+        <line x1="232" y1="36" x2="232" y2="132" stroke="#171735" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text class="big" x="232" y="30" text-anchor="middle">May 2013</text>
+        <text x="232" y="14" text-anchor="middle" font-size="11">Creative Cloud only</text>
+        <!-- Cloud era: small continuous updates -->
+        <g fill="#ff61f6">
+          <rect x="258" y="104" width="10" height="16" rx="2"/><rect x="280" y="100" width="10" height="20" rx="2"/>
+          <rect x="302" y="106" width="10" height="14" rx="2"/><rect x="324" y="98" width="10" height="22" rx="2"/>
+          <rect x="346" y="104" width="10" height="16" rx="2"/><rect x="368" y="100" width="10" height="20" rx="2"/>
+          <rect x="390" y="96" width="10" height="24" rx="2"/><rect x="412" y="102" width="10" height="18" rx="2"/>
+          <rect x="434" y="98" width="10" height="22" rx="2"/><rect x="456" y="100" width="10" height="20" rx="2"/>
+          <rect x="478" y="96" width="10" height="24" rx="2"/>
+        </g>
+        <text x="372" y="146" text-anchor="middle">Continuous updates from 2014</text>
+        <text x="20" y="180" font-size="11">2011</text>
+        <text x="500" y="180" text-anchor="end" font-size="11">2019</text>
+      </svg>
+      <figcaption class="cap">Bar spacing is schematic. Dates and the 18-month cycle come from the sources on the <a href="roadmap.html#sources">roadmap page</a>.</figcaption>
+    </figure>
+  </div>
+
+
+
+
+
+  <!-- TEAM -->
+  <!-- TEAM -->
+  <section class="block" id="team">
+    <div class="wrap">
+      <h2 class="h">The team</h2>
+      <p class="sub">Graduate students in USF's MSAI program, ISM 6346 Digital Business Transformation.</p>
+      <div class="grid g3">
+        <div class="tile person">
+          <div class="avatar" style="background:#0d66d0">MY</div>
+          <h3>Matthew Yu</h3>
+          <div class="role">Roadmap Sequencer · Site Editor · Governance Designer (shared)</div>
+          <p>MSAI student at USF and a digital artist, interested in design and architecture roles that shape how products are built and how they feel to use.</p>
+          <div class="owns">Owned the roadmap and this page, set up the shared repository, and co-wrote the RACI.</div>
+        </div>
+        <div class="tile person">
+          <div class="avatar" style="background:#4c40d6">MM</div>
+          <h3>Mbilu Mabilu</h3>
+          <div class="role">Team member</div>
+          <p class="pending">Bio not provided.</p>
+        </div>
+        <div class="tile person">
+          <div class="avatar" style="background:#a1168f">ME</div>
+          <h3>Molly Edwards</h3>
+          <div class="role">Dashboard Designer · Governance Designer (shared)</div>
+          <p>Earned a BFA and MFA from the University of Florida, then spent eight years at early-stage B2B SaaS companies. At Radix IoT she led the company-wide rollout of Claude Code, and her interest in responsible AI adoption, especially its governance and ethics, brought her to the MSAI program.</p>
+          <div class="owns">Owned the QBR dashboard and co-wrote the RACI.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section class="block" id="audience">
+    <div class="wrap">
+      <h2 class="h">Who this is for</h2>
+      <div class="audience">
+        <div>
+          <h3>A studio's design operations lead, mid-switch</h3>
+          <p class="sub" style="margin-top:8px">Most transformation case studies are written for investors. This one is written for someone on the receiving end of the product.</p>
+        </div>
+        <p>Our reader runs design operations at a 40-person branding agency. The partners have asked her to move the studio from a mix of old perpetual licenses to Creative Cloud team plans, and to present a rollout plan, owners and a way to track it at the next partner meeting. She knows the tools well but has never planned an organizational change, and she wants to see how the company that makes her tools handled the same kind of shift. Her studio is a fraction of Adobe's size, so she will adapt the approach, its order of steps and its single owners, rather than copy Adobe's org chart.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="block" id="benefits">
+    <div class="wrap">
+      <h2 class="h">What she can do with it</h2>
+      <div class="grid g3">
+        <a class="tile page-card b" href="roadmap.html"><div class="tag">Roadmap</div><h3>Decide what to pilot first</h3><p>Adobe sold subscriptions next to CS5.5 and CS6 for two years before moving every new release to subscription. The L1 to L7 links show which step each later step needed, so she can see why a pilot team should come before a studio-wide switch.</p></a>
+        <a class="tile page-card c" href="raci.html"><div class="tag">RACI</div><h3>Name one owner per recurring decision</h3><p>The six decisions (budget, prioritization, data, architecture, vendors, pricing) map onto her own: who approves seats, who owns shared libraries, who manages the reseller. Each has exactly one Accountable role and a line on what enforces it.</p></a>
+        <a class="tile page-card d" href="dashboard.html"><div class="tag">QBR dashboard</div><h3>Track use, not licenses bought</h3><p>The dashboard measures people activated within 30 days (M3), not seats purchased, and sets a gate before scaling further. She can reuse that rule to report whether the switch is working.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOVELTY -->
+  <section class="block" id="novelty">
+    <div class="wrap">
+      <h2 class="h">What we added beyond the brief</h2>
+      <div class="novelty">
+        <p id="novelty-text">We cut two well-known initiatives, Adobe Sensei and the Experience Cloud acquisitions, because no source tied either to an earlier step, and a roadmap is only as good as its links. Each link says whether a source states it or we reasoned it ourselves. One of us is a digital artist who works in these tools every day, so we wrote for the person using the software rather than an investor. Another led a company-wide rollout of an AI tool at her own company, which is why the dashboard counts people activated within 30 days instead of seats sold. In the RACI, the CEO is Accountable for nothing: each decision sits with the executive whose budget or system takes the risk, and every row names what would enforce it, the way our repository will not merge a page without a reviewer's approval.</p>
+        <div>
+          <div class="label">Where to check each claim</div>
+          <ol>
+            <li>Seven initiatives, links L1 to L7: <a href="roadmap.html#dependencies">roadmap</a></li>
+            <li>Which links are ours, and the cuts: <a href="roadmap.html#dependencies">dependencies</a>, <a href="roadmap.html#gaps">gaps</a></li>
+            <li>Activation, not seats (M3): <a href="dashboard.html">dashboard</a></li>
+            <li>No CEO-owned rows, enforcement lines: <a href="raci.html">RACI</a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGES -->
+  <section class="block" id="pages">
+    <div class="wrap">
+      <h2 class="h">The four pages</h2>
+      <div class="grid g4">
+        <a class="tile page-card a" href="index.html"><h3>About us</h3><p>Who we are, who this is for, and what we added.</p><div class="file">index.html · Matthew Yu</div></a>
+        <a class="tile page-card b" href="roadmap.html"><h3>Roadmap</h3><p>Seven initiatives across Crawl, Walk and Run, with labeled dependencies.</p><div class="file">roadmap.html · Matthew Yu</div></a>
+        <a class="tile page-card c" href="raci.html"><h3>RACI</h3><p>Six recurring decisions, one Accountable role each.</p><div class="file">raci.html · Matthew Yu, Molly Edwards</div></a>
+        <a class="tile page-card d" href="dashboard.html"><h3>QBR dashboard</h3><p>An illustrative quarterly review: eight metrics, three decisions.</p><div class="file">dashboard.html · Molly Edwards</div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Team: Matthew Yu, Mbilu Mabilu, Molly Edwards · ISM 6346, Module 6</span>
+    <span>Independent student case study. Not affiliated with or endorsed by Adobe.</span>
+  </div>
+</footer>
+</body>
+</html>
