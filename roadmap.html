@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe Roadmap</title>
+<meta name="description" content="Crawl, Walk and Run roadmap of Adobe's 2011 to 2019 move from boxed Creative Suite to Creative Cloud, with labeled dependencies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  roadmap.html | Member A (Roadmap Sequencer): Matthew Yu
+  Team site: index.html (About Us), roadmap.html, raci.html, dashboard.html
+  Independent student case study for ISM 6346, Module 6. Not affiliated with or endorsed by Adobe.
+-->
+<style>
+  :root {
+    --ink: #171735; --muted: #5c5c73; --paper: #ffffff; --bg: #f7f8fc; --surface: #eef0fa; --line: #dfe2ef;
+    --blue: #4c40d6;
+    --crawl: #0d66d0; --crawl-tint: #e5f2ff; --crawl-bar: #31a8ff;
+    --walk: #4c40d6; --walk-tint: #ecebff; --walk-bar: #9999ff;
+    --run: #a1168f; --run-tint: #fde9fb; --run-bar: #ff61f6;
+    --display: 'Rethink Sans', Arial, sans-serif; --body: 'Source Sans 3', Arial, sans-serif;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--display); margin: 0; letter-spacing: -0.015em; }
+  p { margin: 0; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, .card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Site nav (shared by all four team pages) ---------- */
+  .site { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 60px; flex-wrap: wrap; }
+  .site-name { font: 700 15px var(--display); color: var(--ink); text-decoration: none; }
+  .site nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .site nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14.5px; padding: 8px 12px; border-radius: 8px; }
+  .site nav a:hover { background: var(--surface); color: var(--ink); }
+  .site nav a[aria-current="page"] { color: var(--ink); background: var(--surface); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 44px 0 26px; }
+  .kicker { font-size: 13.5px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; font-weight: 800; max-width: 860px; }
+  .lede { margin-top: 14px; font-size: 18.5px; color: var(--muted); max-width: 760px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Phase headers ---------- */
+  .board { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 26px; position: relative; }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .board-head h2 { font-size: 21px; }
+  .board-head p { font-size: 14px; color: var(--muted); }
+  .lanes { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 84px minmax(0,1fr) 84px minmax(0,1fr); row-gap: 12px; }
+  .ph { padding: 14px 16px; border-radius: 12px; }
+  .ph h3 { font-size: 19px; }
+  .ph .q { font-size: 13.5px; font-weight: 600; margin-top: 2px; }
+  .ph .t { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .ph.crawl { background: var(--crawl-tint); } .ph.crawl h3, .ph.crawl .q { color: var(--crawl); }
+  .ph.walk { background: var(--walk-tint); } .ph.walk h3, .ph.walk .q { color: var(--walk); }
+  .ph.run { background: var(--run-tint); } .ph.run h3, .ph.run .q { color: var(--run); }
+  .lane-bg { border-radius: 10px; background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(223,226,239,.55) 10px 11px); min-height: 72px; opacity: .55; }
+  .gutter { min-height: 72px; }
+
+  /* ---------- Initiative cards ---------- */
+  .card { position: relative; z-index: 2; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 13px 16px; cursor: default; transition: box-shadow .25s var(--ease), opacity .25s var(--ease), transform .25s var(--ease); }
+  .card::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0; }
+  .card.crawl::before { background: var(--crawl-bar); } .card.walk::before { background: var(--walk-bar); } .card.run::before { background: var(--run-bar); }
+  .card .num { font: 700 12px var(--display); color: var(--muted); }
+  .card h4 { font-size: 15.5px; line-height: 1.25; margin-top: 2px; }
+  .card .when { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .lanes.focus .card { opacity: .35; }
+  .lanes.focus .card.lit { opacity: 1; box-shadow: 0 8px 24px -12px rgba(23,23,53,.35); }
+  .card:hover { transform: translateY(-1px); }
+
+  svg.links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+  svg.links path { fill: none; stroke: #9a9ab3; stroke-width: 1.6; transition: stroke .25s, opacity .25s, stroke-width .25s; }
+  svg.links marker path { fill: #9a9ab3; stroke: none; }
+  svg.links g.dep text { font: 700 11px var(--display); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+  svg.links g.dep circle { fill: var(--paper); stroke: #9a9ab3; stroke-width: 1.4; transition: stroke .25s; }
+  .lanes.focus svg.links g.dep { opacity: .15; }
+  .lanes.focus svg.links g.dep.lit { opacity: 1; }
+  .lanes.focus svg.links g.dep.lit path, .lanes.focus svg.links g.dep.lit circle { stroke: var(--ink); stroke-width: 2; }
+  .board-foot { margin-top: 18px; font-size: 13.5px; color: var(--muted); display: flex; gap: 8px 22px; flex-wrap: wrap; }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 46px 0 0; }
+  .block > .wrap > h2 { font-size: 26px; }
+  .block .sub { color: var(--muted); margin-top: 6px; max-width: 760px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 700 12.5px var(--display); color: var(--muted); background: #fafbff; }
+  tr:last-child td { border-bottom: 0; }
+  td.id { font: 700 13px var(--display); white-space: nowrap; }
+  .pair { font-weight: 600; }
+  .basis { display: inline-block; font: 700 11.5px var(--display); padding: 1px 8px; border-radius: 999px; margin-right: 4px; white-space: nowrap; }
+  .basis.src { background: #e3f4ea; color: #176e46; } .basis.team { background: #fff1db; color: #835000; }
+  .pair .arrow { color: var(--muted); padding: 0 4px; }
+  td a { white-space: nowrap; }
+
+  .phase { margin-top: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .phase-top { padding: 22px 24px 20px; display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 26px; }
+  .phase.crawl .phase-top { background: linear-gradient(90deg, var(--crawl-tint), var(--paper) 70%); }
+  .phase.walk .phase-top { background: linear-gradient(90deg, var(--walk-tint), var(--paper) 70%); }
+  .phase.run .phase-top { background: linear-gradient(90deg, var(--run-tint), var(--paper) 70%); }
+  .phase-top h3 { font-size: 24px; }
+  .phase.crawl h3, .phase.crawl .q { color: var(--crawl); } .phase.walk h3, .phase.walk .q { color: var(--walk); } .phase.run h3, .phase.run .q { color: var(--run); }
+  .phase-top .q { font-weight: 600; font-size: 14px; margin-top: 2px; }
+  .phase-top .role { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .why-label { font: 700 12.5px var(--display); color: var(--muted); margin-bottom: 6px; }
+  .why { font-size: 16px; max-width: 720px; }
+  .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); border-top: 1px solid var(--line); }
+  .item { padding: 18px 24px 20px; border-right: 1px solid var(--line); }
+  .item:last-child { border-right: 0; }
+  .item h4 { font-size: 17px; line-height: 1.25; }
+  .item .num { font: 700 12px var(--display); color: var(--muted); }
+  .item dl { margin: 12px 0 0; display: grid; gap: 9px; }
+  .item dt { font: 700 12px var(--display); color: var(--muted); }
+  .item dd { margin: 1px 0 0; font-size: 15px; }
+  .item .src { margin-top: 12px; font-size: 13.5px; }
+
+  .gaps { margin-top: 18px; display: grid; gap: 10px; }
+  .gap { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid #fd9a00; border-radius: 10px; padding: 12px 16px; font-size: 15px; }
+  .gap b { font-weight: 700; }
+  .sources { margin: 16px 0 0; padding-left: 20px; font-size: 15px; }
+  .sources li + li { margin-top: 5px; }
+
+  footer { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--line); background: var(--paper); font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 14px 30px; flex-wrap: wrap; }
+
+  /* ---------- Narrow screens: phases stack, the table carries the links ---------- */
+  @media (max-width: 860px) {
+    .wrap { padding: 0 16px; }
+    .lanes { grid-template-columns: 1fr; row-gap: 10px; }
+    .lanes .gutter, .lanes .lane-bg, svg.links { display: none; }
+    .ph { margin-top: 10px; }
+    .phase-top { grid-template-columns: 1fr; gap: 12px; }
+    .item { border-right: 0; border-bottom: 1px solid var(--line); }
+    .item:last-child { border-bottom: 0; }
+    table { font-size: 14px; }
+    th, td { padding: 10px; }
+    .dep-table td:nth-child(4), .dep-table th:nth-child(4) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  @media print { .site { position: static; } .lanes.focus .card { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="site-name" href="index.html">Adobe Transformation Roadmap</a>
+    <nav aria-label="Team pages">
+      <a href="index.html">About us</a>
+      <a href="roadmap.html" aria-current="page">Roadmap</a>
+      <a href="raci.html">RACI</a>
+      <a href="dashboard.html">QBR dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="kicker">Roadmap · Crawl, Walk, Run</div>
+    <h1>Adobe proved the subscription, then built a direct channel, then rebuilt the company around it.</h1>
+    <p class="lede">Seven initiatives from Adobe's 2011 to 2019 move from boxed Creative Suite to Creative Cloud, sequenced by what each one made possible. Every arrow names the capability it carries, and every date comes from a cited source.</p>
+    <div class="meta">
+      <span><b>Matthew Yu</b>, Roadmap Sequencer</span>
+      <span>Team: Matthew Yu, Mbilu Mabilu, Molly Edwards</span>
+      <span>Case period: April 2011 to 2019</span>
+    </div>
+  </div>
+
+  <!-- ================= SWIMLANE ================= -->
+  <div class="wrap">
+    <div class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">The roadmap at a glance</h2>
+        <p>Hover an initiative to trace its dependencies. Arrow labels (L1 to L7) match the dependency table below.</p>
+      </div>
+
+      <div class="lanes" id="lanes">
+        <div class="ph crawl"><h3>Crawl</h3><div class="q">Q2 2011 to Q4 2011</div><div class="t">Prove subscription demand and fund the shift</div></div>
+        <div class="gutter" aria-hidden="true"></div>
+        <div class="ph walk"><h3>Walk</h3><div class="q">Q2 2012 to about 2013</div><div class="t">Run the subscription beside the old model</div></div>
+        <div class="gutter" aria-hidden="true"></div>
+        <div class="ph run"><h3>Run</h3><div class="q">Q2 2013 to 2019</div><div class="t">Move every customer and team to the new model</div></div>
+
+        <!-- Row 1: #1 -->
+        <article class="card crawl" id="i1" tabindex="0" data-links="l1 l3"><div class="num">#1 · Crawl</div><h4>Subscription pilot on Creative Suite 5.5</h4><div class="when">April 2011</div></article>
+        <div class="gutter"></div><div class="lane-bg"></div><div class="gutter"></div><div class="lane-bg"></div>
+        <!-- Row 2: #2 -->
+        <article class="card crawl" id="i2" tabindex="0" data-links="l2"><div class="num">#2 · Crawl</div><h4>$200M operating expense shift</h4><div class="when">Late 2011</div></article>
+        <div class="gutter"></div><div class="lane-bg"></div><div class="gutter"></div><div class="lane-bg"></div>
+        <!-- Row 3: #3 -->
+        <div class="lane-bg"></div><div class="gutter"></div>
+        <article class="card walk" id="i3" tabindex="0" data-links="l1 l2 l4 l6"><div class="num">#3 · Walk</div><h4>Creative Cloud launch alongside CS6</h4><div class="when">May 2012</div></article>
+        <div class="gutter"></div><div class="lane-bg"></div>
+        <!-- Row 4: #6 -->
+        <div class="lane-bg"></div><div class="gutter"></div>
+        <article class="card walk" id="i6" tabindex="0" data-links="l3 l5 l7"><div class="num">#6 · Walk</div><h4>Adobe.com direct-to-consumer store</h4><div class="when">About 2013</div></article>
+        <div class="gutter"></div><div class="lane-bg"></div>
+        <!-- Row 5: #5 -->
+        <div class="lane-bg"></div><div class="gutter"></div><div class="lane-bg"></div><div class="gutter"></div>
+        <article class="card run" id="i5" tabindex="0" data-links="l4 l5"><div class="num">#5 · Run</div><h4>Creative Cloud only, end of Creative Suite</h4><div class="when">May 2013</div></article>
+        <!-- Row 6: #7 -->
+        <div class="lane-bg"></div><div class="gutter"></div><div class="lane-bg"></div><div class="gutter"></div>
+        <article class="card run" id="i7" tabindex="0" data-links="l6"><div class="num">#7 · Run</div><h4>Microservices and continuous delivery</h4><div class="when">From 2014</div></article>
+        <!-- Row 7: #8 -->
+        <div class="lane-bg"></div><div class="gutter"></div><div class="lane-bg"></div><div class="gutter"></div>
+        <article class="card run" id="i8" tabindex="0" data-links="l7"><div class="num">#8 · Run</div><h4>Data-driven operating model (DDOM)</h4><div class="when">Start date not published; described in 2019</div></article>
+
+        <svg class="links" id="links" aria-hidden="true"></svg>
+      </div>
+
+      <div class="board-foot">
+        <span>Initiative numbers match the team's shared source log.</span>
+        <span>Run begins before Walk ends: Run is defined by reach to every customer, not by date.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DEPENDENCIES ================= -->
+  <section class="block" id="dependencies">
+    <div class="wrap">
+      <h2>Dependencies</h2>
+      <p class="sub">Each row names both ends, the capability that passes between them, and whether a source states the link or the team reasoned it from sourced facts at each end. Removing either Crawl initiative would make Creative Cloud's launch impossible, and removing the direct store would block both the cloud-only switch and DDOM.</p>
+      <table class="dep-table">
+        <thead><tr><th>#</th><th>From → To</th><th>Enables</th><th>Evidence</th></tr></thead>
+        <tbody>
+          <tr><td class="id">L1</td><td class="pair">#1 Subscription pilot on Creative Suite 5.5 <span class="arrow">→</span> #3 Creative Cloud launch alongside CS6</td><td><span class="basis team">Team reasoning</span> Proof of subscription demand: 38% of subscribers were new to Adobe, and 76% would not have upgraded without a subscription.</td><td><a href="https://www.adobe.com/aboutadobe/invrelations/2011_analyst_mtg/pdfs/FA2011_David.pdf">2011 analyst deck</a></td></tr>
+          <tr><td class="id">L2</td><td class="pair">#2 $200M operating expense shift <span class="arrow">→</span> #3 Creative Cloud launch alongside CS6</td><td><span class="basis src">Stated in source</span> Funding: about $200 million in operating expenses moved toward Creative Cloud and the cloud digital-marketing business.</td><td><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/reborn-in-the-cloud">McKinsey interview</a></td></tr>
+          <tr><td class="id">L3</td><td class="pair">#1 Subscription pilot on Creative Suite 5.5 <span class="arrow">→</span> #6 Adobe.com direct-to-consumer store</td><td><span class="basis team">Team reasoning</span> Subscription billing with monthly license checks, the model a renewing direct store sells.</td><td><a href="https://www.pcworld.com/article/490332/photoshop_for_rent_at_35_per_month_and_up.html">PCWorld, Apr 2011</a></td></tr>
+          <tr><td class="id">L4</td><td class="pair">#3 Creative Cloud launch alongside CS6 <span class="arrow">→</span> #5 Creative Cloud only, end of Creative Suite</td><td><span class="basis team">Team reasoning</span> A proven subscriber base before moving every new release to subscription: 326,000 paid Creative Cloud subscriptions by the end of fiscal 2012.</td><td><a href="https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/Q412Earnings.pdf">Q4 FY2012 results</a></td></tr>
+          <tr><td class="id">L5</td><td class="pair">#6 Adobe.com direct-to-consumer store <span class="arrow">→</span> #5 Creative Cloud only, end of Creative Suite</td><td><span class="basis team">Team reasoning</span> A direct channel to buyers, which Adobe lacked while resellers sold its boxes, so new releases could go subscription-only without losing contact with customers.</td><td><a href="https://techcrunch.com/?p=2005449">TechCrunch, 2020</a></td></tr>
+          <tr><td class="id">L6</td><td class="pair">#3 Creative Cloud launch alongside CS6 <span class="arrow">→</span> #7 Microservices and continuous delivery</td><td><span class="basis src">Stated in source</span> A cloud-delivered product, which needs continuous updates instead of 18-month waterfall releases.</td><td><a href="https://techcrunch.com/?p=2005449">TechCrunch, 2020</a></td></tr>
+          <tr><td class="id">L7</td><td class="pair">#6 Adobe.com direct-to-consumer store <span class="arrow">→</span> #8 Data-driven operating model (DDOM)</td><td><span class="basis team">Team reasoning</span> First-party customer data across discovery, trial, purchase, usage and renewal, which DDOM turns into one source of truth.</td><td><a href="https://business.adobe.com/blog/perspectives/how-adobe-drives-its-own-transformation">Adobe, 2019</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= PHASE DETAIL ================= -->
+  <section class="block" id="phases">
+    <div class="wrap">
+      <h2>Why each phase comes first</h2>
+      <p class="sub">Each phase lists the fields the roadmap brief requires, then the reason its initiatives must come before the next phase.</p>
+
+      <!-- CRAWL -->
+      <div class="phase crawl" id="crawl">
+        <div class="phase-top">
+          <div><h3>Crawl</h3><div class="q">Q2 2011 to Q4 2011</div><div class="role">Foundation: prove demand and fund the shift</div></div>
+          <div>
+            <div class="why-label">Why Crawl precedes Walk</div>
+            <p class="why">Crawl proves a subscription can work and pays for it before Adobe changes what it sells. The Creative Suite 5.5 subscription editions tested monthly pricing in April 2011: 38% of subscribers were new to Adobe, and 76% would not otherwise have upgraded. Separately, Adobe moved about $200 million of operating expense toward cloud businesses. Neither depended on the other, and neither changed the product or channel. Walk needs both: Creative Cloud launched on proven demand and new funding, and the direct store sold the subscription model the pilot introduced.</p>
+          </div>
+        </div>
+        <div class="items">
+          <div class="item"><div class="num">#1</div><h4>Subscription pilot on Creative Suite 5.5</h4>
+            <dl><dt>Quarter range</dt><dd>Q2 2011 (announced April 11, 2011)</dd>
+            <dt>Capability it creates for Walk</dt><dd>Evidence that customers will pay monthly, and subscription billing with license checks every 30 days.</dd></dl>
+            <div class="src"><a href="https://www.eweek.com/development/adobe-creative-suite-5-5-delivers-new-flash-html5-and-tablet-support/">eWeek</a> · <a href="https://www.adobe.com/aboutadobe/invrelations/2011_analyst_mtg/pdfs/FA2011_David.pdf">2011 analyst deck</a> · <a href="https://www.pcworld.com/article/490332/photoshop_for_rent_at_35_per_month_and_up.html">PCWorld</a></div>
+          </div>
+          <div class="item"><div class="num">#2</div><h4>$200M operating expense shift</h4>
+            <dl><dt>Quarter range</dt><dd>Q4 2011 (late 2011; see gaps)</dd>
+            <dt>Capability it creates for Walk</dt><dd>Budget and staff redirected to building Creative Cloud and the cloud digital-marketing business.</dd></dl>
+            <div class="src"><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/reborn-in-the-cloud">McKinsey, "Reborn in the cloud"</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WALK -->
+      <div class="phase walk" id="walk">
+        <div class="phase-top">
+          <div><h3>Walk</h3><div class="q">Q2 2012 to about 2013</div><div class="role">Deployment: run the subscription beside the old model</div></div>
+          <div>
+            <div class="why-label">Why Walk precedes Run</div>
+            <p class="why">Walk puts the subscription into production while the boxed business keeps running. Creative Cloud launched in May 2012 next to the perpetual CS6, and reached 326,000 paid subscriptions by year end. Adobe.com was rebuilt into a store that sold directly to buyers who had come through resellers. Run depends on both. Adobe could not stop selling Creative Suite without a proven subscriber base and its own channel, could not build a data model across the customer journey without direct-channel data, and had no reason to rebuild engineering until the product shipped from the cloud.</p>
+          </div>
+        </div>
+        <div class="items">
+          <div class="item"><div class="num">#3</div><h4>Creative Cloud launch alongside CS6</h4>
+            <dl><dt>Crawl dependency</dt><dd>#1 demand evidence (L1) and #2 funding (L2)</dd>
+            <dt>Limited deployment scope</dt><dd>Offered next to perpetual CS6, so customers chose between the two models.</dd>
+            <dt>Readiness to run</dt><dd>Paid subscriptions and annualized recurring revenue: 326,000 subscriptions and $153M exiting ARR at the end of fiscal 2012.</dd></dl>
+            <div class="src"><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/reborn-in-the-cloud">McKinsey</a> · <a href="https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/Q412Earnings.pdf">Q4 FY2012 results</a></div>
+          </div>
+          <div class="item"><div class="num">#6</div><h4>Adobe.com direct-to-consumer store</h4>
+            <dl><dt>Crawl dependency</dt><dd>#1 subscription billing model (L3)</dd>
+            <dt>Limited deployment scope</dt><dd>A 24x7 commerce site for buyers going direct, while the partner network kept serving its customers.</dd>
+            <dt>Readiness to run</dt><dd>Share of new Creative Cloud subscriptions bought on Adobe.com. Adobe has not published this figure.</dd></dl>
+            <div class="src"><a href="https://techcrunch.com/?p=2005449">TechCrunch interview with CIO Cynthia Stoddard</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RUN -->
+      <div class="phase run" id="run">
+        <div class="phase-top">
+          <div><h3>Run</h3><div class="q">Q2 2013 to 2019</div><div class="role">Scale: move every customer and team to the new model</div></div>
+          <div>
+            <div class="why-label">Why Run comes last</div>
+            <p class="why">Run takes away the fallbacks. In May 2013 Creative Cloud became the only way to get new versions; CS6 stayed on sale but stopped gaining features. Adobe could do that only after its direct store and subscriber base were in place. From 2014, engineering moved from 18-month releases to microservices and continuous delivery. DDOM then gave each stage of the customer journey one source of truth and a named owner. Run starts before Walk fully ends because it is defined by reach, not date: each initiative applies to every customer or every team, so it needs Walk's proof first.</p>
+          </div>
+        </div>
+        <div class="items">
+          <div class="item"><div class="num">#5</div><h4>Creative Cloud only, end of Creative Suite</h4>
+            <dl><dt>Walk initiative it scales</dt><dd>#3, using #6 as the direct channel (L4, L5)</dd>
+            <dt>Full-scale scope</dt><dd>From June 2013, every new version (branded CC) sold only through Creative Cloud, with no Creative Suite 7. CS6 stayed on sale as a download and kept getting bug fixes, but no new features.</dd>
+            <dt>Organizational change</dt><dd>All product development focused on Creative Cloud, and the business reported to investors through subscriptions and recurring revenue.</dd></dl>
+            <div class="src"><a href="https://www.engadget.com/2013/05/06/adobe-to-go-subscription-only-with-creative-cloud-software/">Engadget</a> · <a href="https://www.tomshardware.com/news/adobe-creative-suite-cloud-subscription,22465.html">Tom's Hardware</a> · <a href="https://thenextweb.com/news/after-nearly-10-years-adobe-abandons-its-creative-suite-entirely-to-focus-on-creative-cloud">The Next Web</a></div>
+          </div>
+          <div class="item"><div class="num">#7</div><h4>Microservices and continuous delivery</h4>
+            <dl><dt>Walk initiative it scales</dt><dd>#3, the cloud-delivered product (L6)</dd>
+            <dt>Full-scale scope</dt><dd>Monolithic apps rebuilt on microservices over shared foundation services such as storage and search.</dd>
+            <dt>Organizational change</dt><dd>Engineering moved from waterfall to agile, continuous delivery, with teams empowered to experiment and share what they learned.</dd></dl>
+            <div class="src"><a href="https://techcrunch.com/?p=2005449">TechCrunch, 2020</a></div>
+          </div>
+          <div class="item"><div class="num">#8</div><h4>Data-driven operating model (DDOM)</h4>
+            <dl><dt>Walk initiative it scales</dt><dd>#6, the direct channel's customer data (L7)</dd>
+            <dt>Full-scale scope</dt><dd>One source of truth across discovery, trial, purchase, usage and renewal, then a planned company-wide "DDOM 2.0."</dd>
+            <dt>Organizational change</dt><dd>Every KPI assigned an owner responsible for that stage of the customer journey.</dd></dl>
+            <div class="src"><a href="https://business.adobe.com/blog/perspectives/how-adobe-drives-its-own-transformation">Adobe, "How Adobe Drives Its Own Transformation," 2019</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAPS ================= -->
+  <section class="block" id="gaps">
+    <div class="wrap">
+      <h2>What the public record does not say</h2>
+      <p class="sub">Stated here rather than filled with assumptions.</p>
+      <div class="gaps">
+        <div class="gap"><b>DDOM start date.</b> Adobe described DDOM in 2019 but did not say when it began, so #8 has no start quarter.</div>
+        <div class="gap"><b>Adobe.com store date.</b> The CIO interview says boxed sales ran through 2013 but gives no launch date for the commerce site, so #6 is placed at about 2013.</div>
+        <div class="gap"><b>$200M shift date.</b> The McKinsey interview gives the amount but not the month. Late 2011 follows the order of events it describes.</div>
+        <div class="gap"><b>Most links are our reasoning.</b> Sources confirm the facts at both ends of every link, but only L2 (funding for Creative Cloud) and L6 (cloud delivery forcing the move off 18-month waterfall releases) are stated as cause and effect in a source. L1, L3, L4, L5 and L7 are the team's reading of the sequence, and L3 has the least support: no source says the store was built on the CS5.5 billing model.</div>
+        <div class="gap"><b>"Creative Cloud only" did not end CS6.</b> From May 2013 new versions came only through Creative Cloud, but Adobe kept selling CS6 as a download and fixing its bugs. #5 marks the end of new Creative Suite releases, not of every perpetual license.</div>
+        <div class="gap"><b>Two initiatives left out.</b> #9 Adobe Sensei (2016) and #10 Experience Cloud expansion (2018) are in the source log, but no source ties either to a Walk initiative, so they would sit on the roadmap without a dependency.</div>
+        <div class="gap"><b>Store share of sales.</b> Adobe has not published the share of subscriptions sold directly, so #6's readiness measure has no public value.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <ol class="sources">
+        <li><a href="https://www.eweek.com/development/adobe-creative-suite-5-5-delivers-new-flash-html5-and-tablet-support/">eWeek: Adobe Creative Suite 5.5 delivers new Flash, HTML5 and tablet support, April 11, 2011</a></li>
+        <li><a href="https://www.pcworld.com/article/490332/photoshop_for_rent_at_35_per_month_and_up.html">PCWorld: Photoshop for rent at $35 per month and up, April 2011</a></li>
+        <li><a href="https://www.adobe.com/aboutadobe/invrelations/2011_analyst_mtg/pdfs/FA2011_David.pdf">Adobe 2011 Financial Analyst Meeting: Digital Media presentation</a></li>
+        <li><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/reborn-in-the-cloud">McKinsey: "Reborn in the cloud"</a></li>
+        <li><a href="https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/Q412Earnings.pdf">Adobe Q4 FY2012 financial results</a></li>
+        <li><a href="https://www.engadget.com/2013/05/06/adobe-to-go-subscription-only-with-creative-cloud-software/">Engadget: Adobe to go subscription-only with Creative Cloud software, May 6, 2013</a></li>
+        <li><a href="https://thenextweb.com/news/after-nearly-10-years-adobe-abandons-its-creative-suite-entirely-to-focus-on-creative-cloud">The Next Web: After nearly 10 years, Adobe abandons its Creative Suite, May 6, 2013</a></li>
+        <li><a href="https://www.tomshardware.com/news/adobe-creative-suite-cloud-subscription,22465.html">Tom's Hardware: CS6 to stay on sale and supported as Adobe moves to Creative Cloud, May 2013</a></li>
+        <li><a href="https://techcrunch.com/?p=2005449">TechCrunch: CIO Cynthia Stoddard explains Adobe's journey from boxes to the cloud, June 26, 2020</a></li>
+        <li><a href="https://business.adobe.com/blog/perspectives/how-adobe-drives-its-own-transformation">Adobe: How Adobe Drives Its Own Transformation, March 27, 2019</a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Roadmap by Matthew Yu (Roadmap Sequencer). Team: Matthew Yu, Mbilu Mabilu, Molly Edwards.</span>
+    <span>Independent student case study for ISM 6346. Not affiliated with or endorsed by Adobe.</span>
+  </div>
+</footer>
+
+<script>
+  /* Draw labeled dependency arrows between initiative cards. */
+  (function () {
+    var deps = [
+      { id: 'l1', from: 'i1', to: 'i3' }, { id: 'l2', from: 'i2', to: 'i3' }, { id: 'l3', from: 'i1', to: 'i6' },
+      { id: 'l4', from: 'i3', to: 'i5' }, { id: 'l5', from: 'i6', to: 'i5' }, { id: 'l6', from: 'i3', to: 'i7' },
+      { id: 'l7', from: 'i6', to: 'i8' }
+    ];
+    var lanes = document.getElementById('lanes'), svg = document.getElementById('links'), NS = 'http://www.w3.org/2000/svg';
+    function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+    function draw() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      if (getComputedStyle(svg).display === 'none') return;
+      var box = lanes.getBoundingClientRect();
+      var defs = el('defs', {}), m = el('marker', { id: 'arr', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+      m.appendChild(el('path', { d: 'M0 0L10 5L0 10z', fill: '#9a9ab3', stroke: 'none' })); defs.appendChild(m); svg.appendChild(defs);
+      var count = {}, labels = [];
+      deps.forEach(function (d) {
+        var a = document.getElementById(d.from).getBoundingClientRect(), b = document.getElementById(d.to).getBoundingClientRect();
+        var x1 = a.right - box.left, y1 = a.top + a.height / 2 - box.top, x2 = b.left - box.left - 2, y2 = b.top + b.height / 2 - box.top;
+        // spread several arrows that leave or reach the same card
+        count[d.from] = (count[d.from] || 0) + 1; count[d.to + 'in'] = (count[d.to + 'in'] || 0) + 1;
+        var off1 = (count[d.from] - 1) * 10, off2 = (count[d.to + 'in'] - 1) * 10;
+        y1 += off1 - 5; y2 += off2 - 5;
+        var mx = (x1 + x2) / 2;
+        var g = el('g', { 'class': 'dep', 'data-id': d.id });
+        g.appendChild(el('path', { d: 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2, 'marker-end': 'url(#arr)' }));
+        // place the label ON its own curve, at the first point that clears labels already placed
+        var bez = function (t) { var u = 1 - t; return { x: u*u*u*x1 + 3*u*u*t*mx + 3*u*t*t*mx + t*t*t*x2, y: u*u*u*y1 + 3*u*u*t*y1 + 3*u*t*t*y2 + t*t*t*y2 }; };
+        var tries = [0.5, 0.35, 0.65, 0.25, 0.75, 0.15, 0.85], spot = bez(0.5);
+        for (var i = 0; i < tries.length; i++) {
+          var p = bez(tries.at(i));
+          if (labels.every(function (l) { return Math.hypot(l.x - p.x, l.y - p.y) > 25; })) { spot = p; break; }
+        }
+        labels.push({ g: g, id: d.id, x: spot.x, y: spot.y });
+        svg.appendChild(g);
+      });
+      labels.forEach(function (l) {
+        l.g.appendChild(el('circle', { cx: l.x, cy: l.y, r: 11 }));
+        var t = el('text', { x: l.x, y: l.y }); t.textContent = l.id.toUpperCase(); l.g.appendChild(t);
+      });
+    }
+    function focus(card, on) {
+      lanes.classList.toggle('focus', on);
+      var ids = on ? card.dataset.links.split(' ') : [];
+      svg.querySelectorAll('g.dep').forEach(function (g) { g.classList.toggle('lit', ids.indexOf(g.getAttribute('data-id')) > -1); });
+      lanes.querySelectorAll('.card').forEach(function (c) { c.classList.remove('lit'); });
+      if (on) {
+        card.classList.add('lit');
+        deps.forEach(function (d) { if (ids.indexOf(d.id) > -1) { document.getElementById(d.from).classList.add('lit'); document.getElementById(d.to).classList.add('lit'); } });
+      }
+    }
+    lanes.querySelectorAll('.card').forEach(function (c) {
+      c.addEventListener('mouseenter', function () { focus(c, true); }); c.addEventListener('mouseleave', function () { focus(c, false); });
+      c.addEventListener('focus', function () { focus(c, true); }); c.addEventListener('blur', function () { focus(c, false); });
+    });
+    window.addEventListener('resize', draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    window.addEventListener('load', draw);
+    draw();
+  })();
+</script>
+</body>
+</html>
