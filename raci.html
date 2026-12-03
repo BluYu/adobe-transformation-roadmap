@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RACI · Adobe Transformation Roadmap</title>
+<meta name="description" content="Governance RACI for Adobe's move to Creative Cloud: six recurring decisions, one Accountable role each, mapped to the roadmap and the QBR dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  raci.html | Governance RACI (Member B role, covered by Matthew Yu and Molly Edwards)
+  Team site: index.html (About Us), roadmap.html, raci.html, dashboard.html
+  Independent student case study for ISM 6346, Module 6. Not affiliated with or endorsed by Adobe.
+-->
+<style>
+  :root {
+    --ink: #171735; --muted: #5c5c73; --paper: #ffffff; --bg: #f7f8fc; --surface: #eef0fa; --line: #dfe2ef;
+    --blue: #4c40d6;
+    --crawl: #0d66d0; --crawl-tint: #e5f2ff; --walk: #4c40d6; --walk-tint: #ecebff; --run: #a1168f; --run-tint: #fde9fb;
+    --a: #171735; --r: #0d66d0; --c: #6a5fe0; --i: #8a8aa0;
+    --display: 'Rethink Sans', Arial, sans-serif; --body: 'Source Sans 3', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--display); margin: 0; letter-spacing: -0.015em; }
+  p { margin: 0; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:focus-visible, tr:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  .site { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 60px; flex-wrap: wrap; }
+  .site-name { font: 700 15px var(--display); color: var(--ink); text-decoration: none; }
+  .site nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .site nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14.5px; padding: 8px 12px; border-radius: 8px; }
+  .site nav a:hover { background: var(--surface); color: var(--ink); }
+  .site nav a[aria-current="page"] { color: var(--ink); background: var(--surface); }
+
+  .hero { padding-top: 44px; padding-bottom: 26px; }
+  .kicker { font-size: 13.5px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; font-weight: 800; max-width: 900px; text-wrap: balance; }
+  .lede { margin-top: 14px; font-size: 18.5px; color: var(--muted); max-width: 780px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  /* Matrix */
+  .board { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px 20px; flex-wrap: wrap; }
+  .board-head h2 { font-size: 21px; }
+  .legend { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .scroll { overflow-x: auto; margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; }
+  table.matrix { border-collapse: collapse; width: 100%; min-width: 980px; font-size: 14.5px; }
+  .matrix th, .matrix td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: center; vertical-align: middle; }
+  .matrix thead th { font: 700 12px/1.25 var(--display); color: var(--muted); background: #fafbff; vertical-align: bottom; }
+  .matrix th.dec, .matrix td.dec { text-align: left; padding-left: 14px; width: 270px; }
+  .matrix tbody tr:last-child td { border-bottom: 0; }
+  .matrix tbody tr { cursor: pointer; }
+  .matrix tbody tr:hover td { background: #f6f7ff; }
+  .matrix td.dec b { font: 700 13px var(--display); margin-right: 6px; }
+  .matrix td.dec small { display: block; color: var(--muted); font-size: 12.5px; }
+  .pill { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; font: 800 13.5px var(--display); }
+  .pill.A { background: var(--a); color: #fff; }
+  .pill.R { background: #e2f0ff; color: var(--r); }
+  .pill.C { background: #ecebff; color: var(--c); }
+  .pill.I { background: #f1f1f5; color: var(--i); }
+  .board-foot { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+
+  section.block { padding: 46px 0 0; }
+  .block > .wrap > h2 { font-size: 26px; }
+  .block .sub { color: var(--muted); margin-top: 6px; max-width: 780px; }
+
+  /* Decision cards */
+  .decisions { display: grid; gap: 16px; margin-top: 20px; }
+  .dcard { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+  .dcard:target { box-shadow: 0 0 0 3px var(--blue); }
+  .dside { padding: 20px 22px; background: var(--surface); border-right: 1px solid var(--line); }
+  .dside .id { font: 800 13px var(--display); color: var(--blue); }
+  .dside h3 { font-size: 19px; line-height: 1.2; margin-top: 4px; }
+  .dside .type { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .owner { margin-top: 16px; display: flex; align-items: center; gap: 10px; }
+  .owner .pill { flex: none; }
+  .owner b { font-family: var(--display); font-size: 15px; line-height: 1.2; }
+  .maps { margin-top: 16px; display: grid; gap: 6px; font-size: 13.5px; }
+  .tag { display: inline-block; line-height: 1.3; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 12.5px; margin: 0 4px 4px 0; }
+  .tag.crawl { background: var(--crawl-tint); color: var(--crawl); }
+  .tag.walk { background: var(--walk-tint); color: var(--walk); }
+  .tag.run { background: var(--run-tint); color: var(--run); }
+  .tag.m { background: #f1f1f5; color: var(--ink); }
+  .dbody { padding: 20px 24px 22px; }
+  .q { font-size: 16.5px; font-weight: 600; }
+  .label { font: 700 12px var(--display); color: var(--muted); margin: 14px 0 4px; }
+  .why { font-size: 15.5px; }
+  .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; font-size: 14.5px; }
+  .roles div span { display: block; font: 700 12px var(--display); color: var(--muted); }
+  .enforce { margin-top: 14px; padding: 10px 14px; border-left: 4px solid var(--blue); background: #f8f8ff; border-radius: 0 8px 8px 0; font-size: 14.5px; }
+
+  .notes { margin-top: 18px; display: grid; gap: 10px; }
+  .note { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid #fd9a00; border-radius: 10px; padding: 12px 16px; font-size: 15px; }
+  .sources { margin: 16px 0 0; padding-left: 20px; font-size: 15px; }
+  .sources li + li { margin-top: 5px; }
+
+  footer { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--line); background: var(--paper); font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 14px 30px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 16px; }
+    .dcard { grid-template-columns: 1fr; }
+    .dside { border-right: 0; border-bottom: 1px solid var(--line); }
+    .roles { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .site { position: static; }
+    .scroll { overflow: visible; }
+    table.matrix { min-width: 0; font-size: 11px; }
+    .pill { width: 22px; height: 22px; font-size: 11px; }
+    .dcard { break-inside: avoid; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="site-name" href="index.html">Adobe Transformation Roadmap</a>
+    <nav aria-label="Team pages">
+      <a href="index.html">About us</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="raci.html" aria-current="page">RACI</a>
+      <a href="dashboard.html">QBR dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="kicker">Governance RACI · Six recurring decisions</div>
+    <h1>Every decision the roadmap creates has exactly one owner.</h1>
+    <p class="lede">The roadmap says what Adobe built. This page says who decides when those initiatives compete for money, data, architecture, partners and price. Each decision recurs every planning cycle, has one Accountable role, and maps to a roadmap initiative and a dashboard metric.</p>
+    <div class="meta">
+      <span><b>Governance Designer</b> role covered by Matthew Yu and Molly Edwards</span>
+      <span>Team: Matthew Yu, Mbilu Mabilu, Molly Edwards</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="board" aria-labelledby="matrix-title">
+      <div class="board-head">
+        <h2 id="matrix-title">The matrix</h2>
+        <div class="legend" aria-label="Legend">
+          <span><i class="pill A" aria-hidden="true">A</i>Accountable: owns the outcome</span>
+          <span><i class="pill R" aria-hidden="true">R</i>Responsible: does the work</span>
+          <span><i class="pill C" aria-hidden="true">C</i>Consulted: input before</span>
+          <span><i class="pill I" aria-hidden="true">I</i>Informed: told after</span>
+        </div>
+      </div>
+      <div class="scroll">
+        <table class="matrix" id="matrix">
+          <thead><tr id="matrix-head"><th class="dec" scope="col">Decision</th></tr></thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+      <p class="board-foot">Select a row to jump to its rationale. D1 to D3 are the same decisions listed under "Decisions required this quarter" on the <a href="dashboard.html">QBR dashboard</a>. The CEO is Accountable for none of them on purpose: each decision sits with the executive whose budget or system absorbs the risk.</p>
+    </div>
+  </div>
+
+  <section class="block" id="decisions">
+    <div class="wrap">
+      <h2>Why each role carries its decision</h2>
+      <p class="sub">The five decision types the brief requires (budget, architecture, data, prioritization, vendors and partners) plus one Adobe-specific decision: pricing and packaging, which drove the whole shift.</p>
+      <div class="decisions" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="block" id="notes">
+    <div class="wrap">
+      <h2>Assumptions and limits</h2>
+      <div class="notes">
+        <div class="note"><b>Role titles.</b> CFO, CIO, VP of business operations and strategy, and CEO come from the cited sources. SVP/GM Digital Media, CTO, CMO, EVP Worldwide Field Operations and General Counsel are roles Adobe has held, but the sources here do not tie them to these specific decisions.</div>
+        <div class="note"><b>A proposed model, not Adobe's internal chart.</b> Adobe has not published who held each decision right. The assignments are the team's judgment of where authority had to sit, given the roadmap's dependencies.</div>
+        <div class="note"><b>Enforcement lines are design proposals.</b> Each row names the mechanism that would make the assignment real, in the same way the team repository's branch protection makes a pull-request approval real.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <ol class="sources">
+        <li><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/reborn-in-the-cloud">McKinsey: "Reborn in the cloud," interview with CFO Mark Garrett and VP of business operations and strategy Dan Cohen</a></li>
+        <li><a href="https://techcrunch.com/?p=2005449">TechCrunch: CIO Cynthia Stoddard explains Adobe's journey from boxes to the cloud, June 26, 2020</a></li>
+        <li><a href="https://business.adobe.com/blog/perspectives/how-adobe-drives-its-own-transformation">Adobe: How Adobe Drives Its Own Transformation, March 27, 2019</a></li>
+        <li><a href="roadmap.html">Team roadmap and source log</a> for initiative names, numbers and dates</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>RACI by Matthew Yu and Molly Edwards (Governance Designer role). Team: Matthew Yu, Mbilu Mabilu, Molly Edwards.</span>
+    <span>Independent student case study for ISM 6346. Not affiliated with or endorsed by Adobe.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const roles = [
+    ['CEO', 'CEO'], ['CFO', 'CFO'], ['GM', 'SVP/GM, Digital Media'], ['CIO', 'CIO'], ['CTO', 'CTO'],
+    ['FO', 'EVP, Worldwide Field Operations'], ['CMO', 'CMO'], ['BO', 'VP, Business Operations & Strategy'], ['GC', 'General Counsel']
+  ];
+  const name = Object.fromEntries(roles);
+
+  const decisions = [
+    { id: 'D1', title: 'Budget allocation', type: 'Required: budget allocation',
+      q: 'How much of each year’s operating budget moves from perpetual products to cloud initiatives, and to which ones.',
+      raci: { CEO: 'C', CFO: 'A', GM: 'R', CIO: 'C', CTO: 'I', FO: 'I', CMO: 'I', BO: 'R' },
+      why: 'The CFO signs the operating plan and answers to investors for the dip in earnings that funding the cloud causes. In his McKinsey interview Garrett describes the original move of about $200 million in operating expense, so the role that set the first allocation should keep setting it. The Digital Media GM and business operations do the modeling; the CEO and CIO are consulted because the money funds their priorities.',
+      phases: [['crawl', '#2 $200M operating expense shift']], metrics: ['M2'],
+      enforce: 'No initiative receives funding outside the CFO-approved operating plan.' },
+    { id: 'D2', title: 'Initiative prioritization', type: 'Required: initiative prioritization',
+      q: 'Whether a Walk initiative is ready to scale to every customer, or is held for another quarter.',
+      raci: { CEO: 'C', CFO: 'C', GM: 'A', CIO: 'I', CTO: 'C', FO: 'C', CMO: 'I', BO: 'R' },
+      why: 'Scaling decides whether Creative Cloud carries the whole Digital Media business, so the executive who owns that P&L owns the call. Ending Creative Suite (#5) only made sense once the launch (#3) and the direct store (#6) had proven themselves, which is a product-readiness judgment, not a finance or IT one. The CEO is consulted rather than Accountable so the gate stays with the person closest to the adoption data.',
+      phases: [['walk', '#3 Creative Cloud launch alongside CS6'], ['walk', '#6 Adobe.com direct-to-consumer store'], ['run', '#5 Creative Cloud only, end of Creative Suite']], metrics: ['M3', 'M5', 'check M2, M4'],
+      enforce: 'No scale commitment until the QBR readiness gates are met: M3 new-user activation of at least 80% and M5 direct-channel share of at least 50%. Funding (D1, M2 at 100%) and channel economics are then checked before the GM approves.' },
+    { id: 'D3', title: 'Data governance', type: 'Required: data governance',
+      q: 'Who defines each customer-journey KPI, and who may access customer data across teams.',
+      raci: { CEO: 'I', CFO: 'C', GM: 'R', CIO: 'A', CTO: 'I', FO: 'C', CMO: 'R', BO: 'C', GC: 'C' },
+      why: 'Adobe’s data-driven operating model depends on one source of truth with a named owner for every KPI. Stage owners such as the CMO for discovery and the Digital Media GM for trial and usage define their own measures, but when two definitions conflict, one role has to settle it. The CIO runs the systems that hold that source of truth and is the natural owner of access policy, with General Counsel consulted on privacy.',
+      phases: [['walk', '#6 Adobe.com direct-to-consumer store'], ['run', '#8 Data-driven operating model (DDOM)']], metrics: ['M8'],
+      enforce: 'A KPI definition changes only after CIO sign-off, recorded in a shared registry that lists each KPI’s owner.' },
+    { id: 'D4', title: 'Architecture standards', type: 'Required: architecture standards',
+      q: 'Whether a product team may adopt, change or bypass a shared foundation service such as storage or search.',
+      raci: { CEO: 'I', CFO: 'I', GM: 'R', CIO: 'C', CTO: 'A', FO: '', CMO: '', BO: 'I' },
+      why: 'Shared services only pay off if every product uses them, and each product team has a reason to build its own. That trade-off spans all products, so it sits with the CTO rather than any single business. The CIO is consulted because, as CIO Cynthia Stoddard put it, Adobe’s reporting and back-office systems had to change at the same agile pace as the products.',
+      phases: [['walk', '#3 Creative Cloud launch alongside CS6'], ['run', '#7 Microservices and continuous delivery']], metrics: ['M7'],
+      enforce: 'Changes to a shared service, or exceptions from one, require CTO architecture review before release.' },
+    { id: 'D5', title: 'Vendor and partner governance', type: 'Required: vendor and partnership',
+      q: 'How resellers and distributors are governed as more sales move to Adobe.com, including terms, margins and which customers each channel serves.',
+      raci: { CEO: 'I', CFO: 'C', GM: 'C', CIO: 'I', CTO: '', FO: 'A', CMO: 'I', BO: 'R', GC: 'C' },
+      why: 'Before 2013, third-party resellers sold most of Adobe’s boxes, so the direct store (#6) put Adobe in competition with its own partners. The head of field operations owns those relationships and the sales targets that conflict creates, so that role must resolve it rather than letting each deal settle it. Finance is consulted on margins and General Counsel on contract terms.',
+      phases: [['walk', '#6 Adobe.com direct-to-consumer store'], ['run', '#5 Creative Cloud only, end of Creative Suite']], metrics: ['M5'],
+      enforce: 'Partner contract changes need EVP Field Operations sign-off after legal review.' },
+    { id: 'D6', title: 'Subscription pricing and packaging', type: 'Adobe-specific decision',
+      q: 'Changes to Creative Cloud plans and prices, and whether any perpetual version stays on sale.',
+      raci: { CEO: 'C', CFO: 'C', GM: 'A', CIO: 'I', CTO: '', FO: 'C', CMO: 'R', BO: 'R', GC: 'I' },
+      why: 'Price and packaging decided whether the subscription grew Adobe’s customer base: in the CS5.5 pilot, 38% of subscribers were new to Adobe. That makes pricing a product decision that the Digital Media GM must own, with marketing and business operations running the tests. The CFO is consulted because each change moves recurring revenue, the measure Adobe reported to investors.',
+      phases: [['crawl', '#1 Subscription pilot on Creative Suite 5.5'], ['walk', '#3 Creative Cloud launch alongside CS6'], ['run', '#5 Creative Cloud only, end of Creative Suite']], metrics: ['M1', 'M4', 'M6'],
+      enforce: 'A price or plan change ships only with GM approval and a finance check of its recurring-revenue impact.' }
+  ];
+
+  // Matrix
+  const head = document.getElementById('matrix-head');
+  head.insertAdjacentHTML('beforeend', roles.map(r => `<th scope="col">${r[1]}</th>`).join(''));
+  document.getElementById('matrix-body').innerHTML = decisions.map(d =>
+    `<tr tabindex="0" data-id="${d.id}"><td class="dec"><b>${d.id}</b>${d.title}<small>${d.type}</small></td>` +
+    roles.map(r => { const v = d.raci[r[0]] || ''; return `<td>${v ? `<span class="pill ${v}" aria-label="${v}">${v}</span>` : '<span aria-label="not involved">–</span>'}</td>`; }).join('') + '</tr>'
+  ).join('');
+  document.querySelectorAll('#matrix-body tr').forEach(tr => {
+    const go = () => { location.hash = tr.dataset.id.toLowerCase(); };
+    tr.addEventListener('click', go);
+    tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+
+  // Cards
+  const list = (d, k) => roles.filter(r => d.raci[r[0]] === k).map(r => r[1]).join(', ') || '–';
+  document.getElementById('cards').innerHTML = decisions.map(d => {
+    const a = roles.find(r => d.raci[r[0]] === 'A');
+    return `<article class="dcard" id="${d.id.toLowerCase()}">
+      <div class="dside">
+        <div class="id">${d.id}</div><h3>${d.title}</h3><div class="type">${d.type}</div>
+        <div class="owner"><span class="pill A">A</span><b>${a[1]}</b></div>
+        <div class="maps"><div>${d.phases.map(p => `<span class="tag ${p[0]}">${p[1]}</span>`).join('')}</div>
+        <div>${d.metrics.map(m => `<span class="tag m">${m}</span>`).join('')}</div></div>
+      </div>
+      <div class="dbody">
+        <p class="q">${d.q}</p>
+        <div class="label">Why ${a[1]} is Accountable</div>
+        <p class="why">${d.why}</p>
+        <div class="label">Everyone else</div>
+        <div class="roles"><div><span>Responsible</span>${list(d, 'R')}</div><div><span>Consulted</span>${list(d, 'C')}</div><div><span>Informed</span>${list(d, 'I')}</div></div>
+        <p class="enforce"><b>What makes it real:</b> ${d.enforce}</p>
+      </div>
+    </article>`;
+  }).join('');
+
+  // Guard: exactly one Accountable per decision
+  decisions.forEach(d => { const n = Object.values(d.raci).filter(v => v === 'A').length; if (n !== 1) console.error(d.id + ' has ' + n + ' Accountable roles'); });
+}
+</script>
+</body>
+</html>
